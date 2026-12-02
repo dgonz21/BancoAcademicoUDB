@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Usuario
+    participant UI as Interfaz Desktop o Web
+    participant S as TransaccionService
+    participant DB as MySQL
+    participant L as Log4j
+
+    Usuario->>UI: Solicitar transferencia
+    UI->>S: transferir(origen, destino, monto)
+    S->>S: Validar monto y cuentas diferentes
+    S->>DB: setAutoCommit(false)
+    S->>DB: SELECT FOR UPDATE
+    S->>DB: Descontar saldo del origen
+
+    alt Operacion correcta
+        S->>DB: Aumentar saldo del destino
+        S->>DB: INSERT transacciones
+        S->>DB: COMMIT
+        S->>L: INFO operacion exitosa
+        S-->>UI: Operacion completada
+    else Error durante la transaccion
+        S->>DB: ROLLBACK
+        S->>L: WARN o ERROR
+        S-->>UI: BancoException
+    end

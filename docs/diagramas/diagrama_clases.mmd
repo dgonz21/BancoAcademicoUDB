@@ -1,4 +1,4 @@
-﻿classDiagram
+classDiagram
     direction TB
 
     class Cliente {
@@ -23,6 +23,7 @@
         -String tipoCuenta
         -BigDecimal saldo
         -String estado
+        +getId() int
         +getNumeroCuenta() String
         +getClienteId() int
         +getSaldo() BigDecimal
@@ -65,17 +66,74 @@
         +conectar() Connection
     }
 
+    class TransaccionService {
+        -Logger log
+        +depositar(int,BigDecimal) void
+        +retirar(int,BigDecimal) void
+        +transferir(int,int,BigDecimal) void
+        -ejecutar(String,Integer,Integer,BigDecimal) void
+        -validarCuenta(Connection,int) void
+        -registrar(Connection,String,Integer,Integer,BigDecimal) void
+    }
+
+    class BancoException
+
+    class UsuarioBean {
+        -String usuario
+        -String rol
+        +getUsuario() String
+        +getRol() String
+        +setUsuario(String) void
+        +setRol(String) void
+    }
+
+    class HttpServlet
     class VentanaPrincipal
     class PanelCuentas
+    class PanelTransacciones
+    class LoginServlet
+    class BancoServlet
+    class ClienteServlet
+    class CuentaServlet
+    class WebMain
 
     Cliente "1" --> "0..*" CuentaBancaria : posee
+
     VentanaPrincipal --> ClienteController
     VentanaPrincipal --> PanelCuentas
+    VentanaPrincipal --> PanelTransacciones
+
     PanelCuentas --> CuentaController
     PanelCuentas --> ClienteController
+    PanelTransacciones --> TransaccionService
+
     ClienteController --> ClienteDAO
     CuentaController --> CuentaDAO
+
     ClienteDAO ..> ConexionBD
     CuentaDAO ..> ConexionBD
     ClienteDAO ..> Cliente
     CuentaDAO ..> CuentaBancaria
+
+    TransaccionService ..> ConexionBD
+    TransaccionService ..> BancoException
+
+    HttpServlet <|-- LoginServlet
+    HttpServlet <|-- BancoServlet
+    HttpServlet <|-- ClienteServlet
+    HttpServlet <|-- CuentaServlet
+
+    LoginServlet ..> UsuarioBean
+    BancoServlet ..> UsuarioBean
+    BancoServlet ..> TransaccionService
+    BancoServlet ..> CuentaDAO
+    BancoServlet ..> ConexionBD
+
+    ClienteServlet --> ClienteController
+    CuentaServlet --> CuentaController
+    CuentaServlet --> ClienteController
+
+    WebMain ..> LoginServlet
+    WebMain ..> BancoServlet
+    WebMain ..> ClienteServlet
+    WebMain ..> CuentaServlet

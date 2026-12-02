@@ -116,3 +116,12 @@ de compilacion y operaciones bancarias.
 
 Sistema desarrollado con fines academicos.
 No destinado a operaciones financieras reales.
+
+## Documentacion tecnica
+
+- [Informe tecnico final](docs/Informe_Tecnico_Final.md)
+- [Manual de usuario](docs/Manual_Usuario.md)
+- [Diagrama de clases UML](docs/diagramas/diagrama_clases.mmd)
+- [Modelo relacional](docs/diagramas/modelo_relacional.mmd)
+- [Arquitectura del sistema](docs/diagramas/arquitectura_sistema.mmd)
+- [Secuencia de transferencia](docs/diagramas/secuencia_transferencia.mmd)

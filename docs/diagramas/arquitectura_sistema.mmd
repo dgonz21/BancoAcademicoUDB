@@ -1,0 +1,26 @@
+flowchart TD
+    A[Java Swing Desktop]
+    B[Navegador Web]
+    C[JSP HTML]
+    D[Jakarta Servlets]
+    E[Controladores]
+    F[TransaccionService]
+    G[ClienteDAO y CuentaDAO]
+    H[ConexionBD JDBC]
+    I[(MySQL InnoDB)]
+    J[Log4j]
+    K[BancoException]
+
+    B <-->|HTTP| D
+    D --> C
+    A --> E
+    A --> F
+    D --> E
+    D --> F
+    E --> G
+    G --> H
+    F --> H
+    H --> I
+    F --> J
+    F --> K
+    D --> J

@@ -1,5 +1,9 @@
-﻿erDiagram
+erDiagram
+
     CLIENTES ||--o{ CUENTAS_BANCARIAS : posee
+
+    CUENTAS_BANCARIAS o|--o{ TRANSACCIONES : origen
+    CUENTAS_BANCARIAS o|--o{ TRANSACCIONES : destino
 
     CLIENTES {
         INT id PK
@@ -20,4 +24,14 @@
         DECIMAL saldo
         ENUM estado
         TIMESTAMP fecha_apertura
+    }
+
+    TRANSACCIONES {
+        INT id PK
+        ENUM tipo
+        INT cuenta_origen_id FK
+        INT cuenta_destino_id FK
+        DECIMAL monto
+        TIMESTAMP fecha
+        VARCHAR descripcion
     }
