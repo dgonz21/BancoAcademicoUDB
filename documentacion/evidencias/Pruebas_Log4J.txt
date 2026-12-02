@@ -1,0 +1,15 @@
+2026-12-01 19:30:01 INFO  com.udb.banco.servicio.TransaccionService - Operacion exitosa: DEPOSITO origen=null destino=2 monto=100.00
+2026-12-01 19:34:17 WARN  com.udb.banco.servicio.TransaccionService - Operacion rechazada: TRANSFERENCIA - Saldo insuficiente
+2026-12-01 19:34:27 INFO  com.udb.banco.servicio.TransaccionService - Operacion exitosa: TRANSFERENCIA origen=2 destino=1 monto=10.00
+2026-12-01 19:35:38 INFO  com.udb.banco.servicio.TransaccionService - Operacion exitosa: RETIRO origen=1 destino=null monto=5.00
+2026-12-01 19:36:11 WARN  com.udb.banco.servicio.TransaccionService - Operacion rechazada: RETIRO - Saldo insuficiente
+2026-12-01 19:52:12 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: admin
+2026-12-01 19:53:01 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: consulta
+2026-12-01 19:54:12 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: admin
+2026-12-01 19:56:03 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: consulta
+2026-12-01 20:02:03 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: admin
+2026-12-01 20:18:51 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: admin
+2026-12-01 20:19:04 INFO  com.udb.banco.servicio.TransaccionService - Operacion exitosa: RETIRO origen=2 destino=null monto=50.00
+2026-12-01 20:25:32 INFO  com.udb.banco.web.LoginServlet - Inicio de sesion correcto: admin
+2026-12-01 20:30:58 INFO  com.udb.banco.web.ClienteServlet - Gestion de clientes: REGISTRAR
+2026-12-01 20:31:40 INFO  com.udb.banco.web.CuentaServlet - Gestion de cuentas: REGISTRAR
