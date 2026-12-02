@@ -76,6 +76,16 @@ panelClientes.add(superior, BorderLayout.NORTH);
 JTabbedPane pestanas = new JTabbedPane();
 pestanas.addTab("Clientes", panelClientes);
 pestanas.addTab("Cuentas bancarias", new PanelCuentas());
+
+PanelTransacciones panelTransacciones = new PanelTransacciones();
+
+pestanas.addTab("Transacciones y reportes", panelTransacciones);
+
+pestanas.addChangeListener(e -> {
+    if (pestanas.getSelectedComponent() == panelTransacciones) {
+        panelTransacciones.refrescar();
+    }
+});
 add(pestanas, BorderLayout.CENTER);
 
         guardar.addActionListener(e -> ejecutar(() -> {

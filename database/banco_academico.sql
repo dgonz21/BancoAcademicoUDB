@@ -1,4 +1,4 @@
-﻿CREATE DATABASE IF NOT EXISTS banco_academico
+CREATE DATABASE IF NOT EXISTS banco_academico
 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE banco_academico;
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS clientes (
     direccion VARCHAR(255) NOT NULL,
     estado ENUM('Activo','Inactivo','Bloqueado')
         NOT NULL DEFAULT 'Activo'
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS cuentas_bancarias (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -28,4 +28,5 @@ CREATE TABLE IF NOT EXISTS cuentas_bancarias (
     CONSTRAINT fk_cuenta_cliente
         FOREIGN KEY (cliente_id) REFERENCES clientes(id),
     CONSTRAINT chk_saldo_no_negativo CHECK (saldo >= 0)
-);
+) ENGINE=InnoDB;
+
